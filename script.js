@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // 1. Structural Load Animation Control Sequencer
+    // 1. Preloader Controler & Activare Buton Sticky WhatsApp
     const preloader = document.getElementById('preloader');
-    const whatsappBtn = document.getElementById('whatsapp-sticky');
+    const whatsappWidget = document.getElementById('whatsapp-widget');
 
     window.addEventListener('load', () => {
         setTimeout(() => {
@@ -11,46 +11,46 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => {
                     preloader.style.display = 'none';
                     
-                    // Controlled fade-in for the minimalist contact hub
-                    if (whatsappBtn) {
-                        whatsappBtn.classList.add('is-visible');
+                    // Afișează butonul de WhatsApp după eliminarea ecranului de încărcare
+                    if (whatsappWidget) {
+                        whatsappWidget.classList.add('is-visible');
                     }
-                }, 800);
+                }, 600);
             }
-        }, 600);
+        }, 400);
     });
 
-    // 2. Dynamic Scroll-Driven Navigation Interface Modification
+    // 2. Modificare Fundal Navigație la Scroll (Efect de Top-Bar)
     const mainNav = document.getElementById('main-nav');
     
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
+        if (window.scrollY > 40) {
             mainNav.classList.add('scrolled');
         } else {
             mainNav.classList.remove('scrolled');
         }
     });
 
-    // 3. Performance-Optimized Structural Reveal Implementation
+    // 3. Animații Native Fluide la Scroll (Intersection Observer)
     const revealElements = document.querySelectorAll('.scroll-reveal');
     
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target); // Execution limits reached target context is preserved
+                observer.unobserve(entry.target); // Rulează o singură dată pentru fluiditate curată
             }
         });
     }, {
         threshold: 0.05,
-        rootMargin: '0px 0px -40px 0px'
+        rootMargin: '0px 0px -20px 0px'
     });
 
     revealElements.forEach(element => {
         revealObserver.observe(element);
     });
 
-    // 4. Native Enterprise Class Switching for Dual Languages
+    // 4. Sistem Schimbare Limbă Nativă (RO / EN)
     const bodyElement = document.body;
     const btnEn = document.getElementById('btn-en');
     const btnRo = document.getElementById('btn-ro');
